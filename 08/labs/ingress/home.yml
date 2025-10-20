@@ -1,0 +1,35 @@
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: home-deploy
+  namespace: testns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: home
+  template:
+    metadata:
+      labels:
+        name: home
+    spec:
+      containers:
+        - name: home-container
+          image: httpd
+          ports:
+            - containerPort: 80
+
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: home-service
+  namespace: testns
+spec: 
+  selector:
+    name: home
+  ports:  
+    - port: 80
+      protocol: TCP
+      targetPort: 80

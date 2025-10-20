@@ -1,0 +1,13 @@
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: webapp-loadbalancer-svc
+spec:
+  type: LoadBalancer
+  selector:
+    app: webapp
+  ports: 
+    - protocol: TCP
+      port: 80
+      targetPort: 80
